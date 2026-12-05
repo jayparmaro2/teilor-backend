@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "calendar_events",
+  "info": {
+    "singularName": "calendar-event",
+    "pluralName": "calendar-events",
+    "displayName": "Calendar Event",
+    "description": "TailorFit Atelier Fittings, Trials, and Delivery Schedule"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "eventType": {
+      "type": "enumeration",
+      "enum": [
+        "Trial_Fitting",
+        "Final_Delivery",
+        "Consultation",
+        "Measurement_Session",
+        "Other"
+      ],
+      "default": "Trial_Fitting",
+      "required": true
+    },
+    "startDateTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "endDateTime": {
+      "type": "datetime"
+    },
+    "allDay": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "text"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    },
+    "eventStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Scheduled",
+        "Completed",
+        "Rescheduled",
+        "Cancelled"
+      ],
+      "default": "Scheduled"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "singleType",
+  "collectionName": "storage_settings",
+  "info": {
+    "singularName": "storage-setting",
+    "pluralName": "storage-settings",
+    "displayName": "Storage Setting (Cloudflare R2)",
+    "description": "Configure Cloudflare R2 bucket and retention policies from Admin Panel"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "provider": {
+      "type": "enumeration",
+      "enum": [
+        "Cloudflare_R2",
+        "Local",
+        "AWS_S3"
+      ],
+      "default": "Cloudflare_R2",
+      "required": true
+    },
+    "bucketName": {
+      "type": "string",
+      "required": false
+    },
+    "accountId": {
+      "type": "string",
+      "required": false
+    },
+    "accessKeyId": {
+      "type": "string",
+      "required": false
+    },
+    "secretAccessKey": {
+      "type": "string",
+      "required": false
+    },
+    "publicUrl": {
+      "type": "string",
+      "required": false
+    },
+    "endpoint": {
+      "type": "string",
+      "required": false
+    },
+    "retentionMonths": {
+      "type": "integer",
+      "default": 3,
+      "required": true
+    },
+    "autoCleanupEnabled": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

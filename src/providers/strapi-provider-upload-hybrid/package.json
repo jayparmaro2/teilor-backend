@@ -1,0 +1,10 @@
+{
+  "name": "strapi-provider-upload-hybrid",
+  "version": "1.0.0",
+  "description": "Hybrid upload provider for TailorFit (Local Logo + Cloudflare R2 Cloth Samples)",
+  "main": "index.js",
+  "strapi": {
+    "isProvider": true
+  }
+}
+

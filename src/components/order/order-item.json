@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_order_order_items",
+  "info": {
+    "displayName": "Order Item",
+    "icon": "shirt",
+    "description": "Garment item in an order"
+  },
+  "options": {},
+  "attributes": {
+    "garmentType": {
+      "type": "enumeration",
+      "enum": [
+        "Blouse",
+        "Suit",
+        "Kurti",
+        "Lehenga",
+        "Trousers",
+        "Shirt",
+        "Sherwani",
+        "Other"
+      ],
+      "required": true
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1
+    },
+    "unitPrice": {
+      "type": "decimal",
+      "required": true
+    },
+    "itemNotes": {
+      "type": "text"
+    }
+  }
+}

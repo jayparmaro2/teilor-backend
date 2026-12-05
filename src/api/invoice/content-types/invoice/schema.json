@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "invoices",
+  "info": {
+    "singularName": "invoice",
+    "pluralName": "invoices",
+    "displayName": "Invoice",
+    "description": "TailorFit Billing and Invoices"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "invoiceNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "issueDate": {
+      "type": "date",
+      "required": true
+    },
+    "dueDate": {
+      "type": "date"
+    },
+    "totalAmount": {
+      "type": "decimal",
+      "required": true
+    },
+    "advancePaid": {
+      "type": "decimal",
+      "default": 0
+    },
+    "balanceDue": {
+      "type": "decimal"
+    },
+    "paymentStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Unpaid",
+        "Partially_Paid",
+        "Paid",
+        "Refunded"
+      ],
+      "default": "Unpaid"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::order.order",
+      "inversedBy": "invoice"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    },
+    "payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment.payment",
+      "mappedBy": "invoice"
+    }
+  }
+}

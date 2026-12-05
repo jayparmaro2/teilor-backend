@@ -1,0 +1,67 @@
+{
+  "kind": "singleType",
+  "collectionName": "atelier_settings",
+  "info": {
+    "singularName": "atelier-setting",
+    "pluralName": "atelier-settings",
+    "displayName": "Atelier Setting",
+    "description": "TailorFit Shop Profile and Atelier Settings"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "studioName": {
+      "type": "string",
+      "required": true,
+      "default": "TailorFit Atelier"
+    },
+    "tagline": {
+      "type": "string",
+      "default": "Bespoke Couture & Fashion Design"
+    },
+    "masterTailorName": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "address": {
+      "type": "text"
+    },
+    "gstNumber": {
+      "type": "string"
+    },
+    "currencySymbol": {
+      "type": "string",
+      "default": "₹"
+    },
+    "currencyCode": {
+      "type": "string",
+      "default": "INR"
+    },
+    "invoicePrefix": {
+      "type": "string",
+      "default": "INV-"
+    },
+    "orderPrefix": {
+      "type": "string",
+      "default": "ORD-"
+    },
+    "termsAndConditions": {
+      "type": "text"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

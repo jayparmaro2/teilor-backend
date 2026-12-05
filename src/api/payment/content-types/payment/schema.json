@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Payment",
+    "description": "TailorFit Payments Ledger"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "paymentDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "paymentMode": {
+      "type": "enumeration",
+      "enum": [
+        "Cash",
+        "UPI",
+        "Card",
+        "Bank_Transfer",
+        "Cheque"
+      ],
+      "default": "Cash"
+    },
+    "transactionRef": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "invoice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::invoice.invoice",
+      "inversedBy": "payments"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    }
+  }
+}

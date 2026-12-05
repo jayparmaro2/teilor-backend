@@ -1,0 +1,91 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order",
+    "description": "TailorFit Atelier Orders and Commissions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "orderNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "targetDeliveryDate": {
+      "type": "date",
+      "required": true
+    },
+    "trialDate": {
+      "type": "date"
+    },
+    "isUrgent": {
+      "type": "boolean",
+      "default": false
+    },
+    "subtotal": {
+      "type": "decimal"
+    },
+    "discount": {
+      "type": "decimal",
+      "default": 0
+    },
+    "totalPrice": {
+      "type": "decimal",
+      "required": true
+    },
+    "advancePaid": {
+      "type": "decimal",
+      "default": 0
+    },
+    "balanceDue": {
+      "type": "decimal"
+    },
+    "specialInstructions": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "order.order-item"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "orders"
+    },
+    "referenceImages": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "invoice": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::invoice.invoice",
+      "mappedBy": "order"
+    },
+    "orderStatus": {
+      "type": "enumeration",
+      "enum": [
+        "Received",
+        "Cutting",
+        "Stitching",
+        "Trial_Ready",
+        "Completed",
+        "Delivered",
+        "Cancelled"
+      ],
+      "default": "Received"
+    }
+  }
+}

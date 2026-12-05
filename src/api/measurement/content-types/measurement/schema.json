@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "measurements",
+  "info": {
+    "singularName": "measurement",
+    "pluralName": "measurements",
+    "displayName": "Measurement",
+    "description": "TailorFit Bespoke Measurement Book"
+  },
+  "options": {
+    "draftAndPublish": false  
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "garmentType": {
+      "type": "enumeration",
+      "enum": [
+        "Blouse",
+        "Suit",
+        "Kurti",
+        "Lehenga",
+        "Trousers",
+        "Shirt",
+        "Sherwani",
+        "Other"
+      ],
+      "required": true
+    },
+    "versionNumber": {
+      "type": "integer",
+      "default": 1
+    },
+    "specs": {
+      "type": "json",
+      "required": true
+    },
+    "notes": {
+      "type": "text"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "measurements"
+    }
+  }
+}

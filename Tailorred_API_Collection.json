@@ -1,0 +1,1031 @@
+{
+  "info": {
+    "_postman_id": "tailorfit-atelier-strapi5-e2e-collection",
+    "name": "TailorFit Atelier Studio ERP/CRM — Strapi 5 APIs",
+    "description": "Complete production-ready REST API Collection for TailorFit Atelier Studio ERP/CRM backend. Covers Customer CRM, Bespoke Measurement Book, Orders with Components, Invoices, Payments Ledger, Calendar Schedules, Cloudflare R2 Hybrid Uploads, and 3-Month Media Retention Purge.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:1337",
+      "type": "string"
+    },
+    {
+      "key": "customer_doc_id",
+      "value": "on86r5hit2k2x331763mpgnb",
+      "type": "string"
+    },
+    {
+      "key": "measurement_doc_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_doc_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invoice_doc_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Customer CRM",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"fullName\": \"Priya Patel\",\n    \"phone\": \"+91 98250 12345\",\n    \"email\": \"priya.patel@example.com\",\n    \"gender\": \"Female\",\n    \"isFavorite\": true,\n    \"address\": \"402, Shivalik Heights, SG Highway, Ahmedabad - 380015\",\n    \"notes\": \"VIP Client. Prefers designer blouses and pure silk sarees.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Customer by Phone",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers?filters[phone][$contains]=98250",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "filters[phone][$contains]",
+                  "value": "98250"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Favorite / VIP Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers?filters[isFavorite][$eq]=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ],
+              "query": [
+                {
+                  "key": "filters[isFavorite][$eq]",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Customer with Relations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/{{customer_doc_id}}?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "{{customer_doc_id}}"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Customer Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"isFavorite\": true,\n    \"address\": \"Flat 702, Shivalik Skyview, Near Iscon Cross Road, SG Highway, Ahmedabad\",\n    \"notes\": \"VIP Client - Express weekend delivery preferred.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/customers/{{customer_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "{{customer_doc_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/customers/{{customer_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "{{customer_doc_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Measurement Book",
+      "item": [
+        {
+          "name": "Create Measurement (Blouse)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"garmentType\": \"Blouse\",\n    \"versionNumber\": 1,\n    \"specs\": {\n      \"unit\": \"inches\",\n      \"chest\": 34.5,\n      \"waist\": 28,\n      \"shoulder\": 14,\n      \"blouseLength\": 14.5,\n      \"armhole\": 15,\n      \"sleeveLength\": 10.5,\n      \"sleeveRound\": 11.5,\n      \"frontNeck\": 7,\n      \"backNeck\": 9.5,\n      \"apexPoint\": 9.5\n    },\n    \"notes\": \"Padded blouse requested. Deep U-shape back neck with latkans.\",\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/measurements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Measurement (Lehenga)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"garmentType\": \"Lehenga\",\n    \"versionNumber\": 1,\n    \"specs\": {\n      \"unit\": \"inches\",\n      \"lehengaLength\": 42,\n      \"waist\": 28.5,\n      \"hip\": 37,\n      \"choliLength\": 14.5,\n      \"bust\": 34,\n      \"shoulder\": 14,\n      \"frontNeck\": 7.5,\n      \"backNeck\": 10,\n      \"flare\": 4.5\n    },\n    \"notes\": \"Double cancan required. Gold zardozi embroidery border.\",\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/measurements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Measurements with Customer Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/measurements?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Measurements of a Specific Customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/measurements?filters[customer][documentId][$eq]={{customer_doc_id}}&populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements"
+              ],
+              "query": [
+                {
+                  "key": "filters[customer][documentId][$eq]",
+                  "value": "{{customer_doc_id}}"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Measurement (Version Increment)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"versionNumber\": 2,\n    \"specs\": {\n      \"unit\": \"inches\",\n      \"chest\": 34.5,\n      \"waist\": 29,\n      \"shoulder\": 14,\n      \"blouseLength\": 14.5\n    },\n    \"notes\": \"Updated to Version 2: Waist loosened by 1 inch on client request.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/measurements/{{measurement_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements",
+                "{{measurement_doc_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Measurement",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/measurements/{{measurement_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "measurements",
+                "{{measurement_doc_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Orders & Commissions",
+      "item": [
+        {
+          "name": "Create Order with Repeatable Items & Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"orderNumber\": \"ORD-2026-001\",\n    \"targetDeliveryDate\": \"2026-11-25\",\n    \"trialDate\": \"2026-11-18\",\n    \"isUrgent\": true,\n    \"subtotal\": 25000,\n    \"discount\": 1000,\n    \"totalPrice\": 24000,\n    \"advancePaid\": 10000,\n    \"balanceDue\": 14000,\n    \"orderStatus\": \"Received\",\n    \"specialInstructions\": \"Hand embroidery zardozi on raw silk. Express delivery.\",\n    \"items\": [\n      {\n        \"garmentType\": \"Lehenga\",\n        \"quantity\": 1,\n        \"unitPrice\": 20000,\n        \"itemNotes\": \"Bridal crimson lehenga with heavy latkans\"\n      },\n      {\n        \"garmentType\": \"Blouse\",\n        \"quantity\": 1,\n        \"unitPrice\": 5000,\n        \"itemNotes\": \"Sweetheart neck blouse with back dori\"\n      }\n    ],\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Orders with Items & Relations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Orders by Status (e.g. Cutting or Stitching)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders?filters[orderStatus][$eq]=Cutting&populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "filters[orderStatus][$eq]",
+                  "value": "Cutting"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Order by DocumentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_doc_id}}?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_doc_id}}"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Order Status / Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"orderStatus\": \"Stitching\",\n    \"specialInstructions\": \"Cloth cut completed. Master tailor assigned for zardozi work.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_doc_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{order_doc_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Invoicing & Billing",
+      "item": [
+        {
+          "name": "Generate Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"invoiceNumber\": \"INV-2026-001\",\n    \"issueDate\": \"2026-11-02\",\n    \"dueDate\": \"2026-11-25\",\n    \"totalAmount\": 24000,\n    \"advancePaid\": 10000,\n    \"balanceDue\": 14000,\n    \"paymentStatus\": \"Partially_Paid\",\n    \"notes\": \"40% advance received. Balance due upon delivery.\",\n    \"order\": \"{{order_doc_id}}\",\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Invoices with Order & Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Unpaid or Partially Paid Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices?filters[paymentStatus][$ne]=Paid&populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "filters[paymentStatus][$ne]",
+                  "value": "Paid"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/invoices/{{invoice_doc_id}}?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{invoice_doc_id}}"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Invoice Payment Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"paymentStatus\": \"Paid\",\n    \"balanceDue\": 0,\n    \"notes\": \"Full payment received in cash on final delivery.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/invoices/{{invoice_doc_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{invoice_doc_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Payments Ledger",
+      "item": [
+        {
+          "name": "Record Payment (Advance via UPI)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"amount\": 10000,\n    \"paymentDate\": \"2026-11-02T10:30:00.000Z\",\n    \"paymentMode\": \"UPI\",\n    \"transactionRef\": \"UPI-TXN-98472918\",\n    \"notes\": \"Advance booking payment via Google Pay\",\n    \"invoice\": \"{{invoice_doc_id}}\",\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Payments Ledger",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/payments?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Payments for a Specific Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/payments?filters[invoice][documentId][$eq]={{invoice_doc_id}}&populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ],
+              "query": [
+                {
+                  "key": "filters[invoice][documentId][$eq]",
+                  "value": "{{invoice_doc_id}}"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Calendar & Fittings Schedule",
+      "item": [
+        {
+          "name": "Schedule Trial Fitting Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"title\": \"Trial Fitting: Priya Patel - Bridal Lehenga\",\n    \"eventType\": \"Trial_Fitting\",\n    \"startDateTime\": \"2026-11-18T16:00:00.000Z\",\n    \"endDateTime\": \"2026-11-18T17:00:00.000Z\",\n    \"allDay\": false,\n    \"eventStatus\": \"Scheduled\",\n    \"notes\": \"Client will bring bridal footwear to calibrate exact lehenga length.\",\n    \"order\": \"{{order_doc_id}}\",\n    \"customer\": \"{{customer_doc_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/calendar-events",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calendar-events"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Atelier Calendar Appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/calendar-events?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calendar-events"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Calendar by Scheduled Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/calendar-events?filters[eventStatus][$eq]=Scheduled&populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "calendar-events"
+              ],
+              "query": [
+                {
+                  "key": "filters[eventStatus][$eq]",
+                  "value": "Scheduled"
+                },
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Atelier Studio Settings",
+      "item": [
+        {
+          "name": "Get Studio Profile & Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/atelier-setting?populate=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "atelier-setting"
+              ],
+              "query": [
+                {
+                  "key": "populate",
+                  "value": "*"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Studio Profile & Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"studioName\": \"TailorFit Atelier & Couture\",\n    \"tagline\": \"Exquisite Bespoke Bridal & Formal Wear\",\n    \"masterTailorName\": \"Master Rajeshwar\",\n    \"phone\": \"+91 98250 99999\",\n    \"email\": \"concierge@tailorfit-atelier.com\",\n    \"address\": \"Heritage Square, Near Iscon Circle, SG Highway, Ahmedabad\",\n    \"gstNumber\": \"24AAAAA0000A1Z5\",\n    \"currencySymbol\": \"₹\",\n    \"currencyCode\": \"INR\",\n    \"invoicePrefix\": \"INV-\",\n    \"orderPrefix\": \"ORD-\",\n    \"termsAndConditions\": \"1. 40% advance required. 2. Trial fitting mandatory before final stitch.\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/atelier-setting",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "atelier-setting"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Storage Settings (Cloudflare R2)",
+      "item": [
+        {
+          "name": "Get Cloudflare R2 Storage Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/storage-setting",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "storage-setting"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update R2 Storage Policy & Retention",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"provider\": \"Cloudflare_R2\",\n    \"bucketName\": \"tailorred-media\",\n    \"retentionMonths\": 3,\n    \"autoCleanupEnabled\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/storage-setting",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "storage-setting"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Media Upload (Hybrid R2 / Local)",
+      "item": [
+        {
+          "name": "Upload Cloth Sample (Stored in Cloudflare R2)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "description": "Image file will automatically route to Cloudflare R2 clothes-sample/"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Atelier Logo (Stored Locally on Server)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "description": "Logo file named logo-* will automatically store locally in public/uploads"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Uploaded Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/upload/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "files"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Media Retention & Cleanup Engine",
+      "item": [
+        {
+          "name": "Scan Media Older Than 3 Months",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/media-cleanup/old-files?months=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "media-cleanup",
+                "old-files"
+              ],
+              "query": [
+                {
+                  "key": "months",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Purge Files from Cloudflare R2 & DB",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fileIds\": [\n    1,\n    2\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/media-cleanup/delete-files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "media-cleanup",
+                "delete-files"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
